@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK Typing — Pro Speed Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="brand" id="logoBtn">
+      <div class="brand-badge">HK</div>
+      <div class="brand-text">
+        <span class="hk-main">HK TYPING</span>
+        <span class="hk-tag">PRO SPEED STUDIO</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <span class="best-pill">🏆 Best: <strong id="bestWpm">0</strong> WPM</span>
+      <button class="nav-btn" id="kbToggle">⌨️ Keyboard: Off</button>
+      <button class="nav-btn" id="soundToggle">🔊 Sound: On</button>
+      <button class="nav-btn" id="themeToggle">☀️ Light</button>
+    </div>
+  </header>
+
+  <!-- Monkeytype-Style Top Control Bar -->
+  <section class="control-bar-wrap">
+    <div class="control-bar">
+      <!-- Extra Modifiers -->
+      <div class="ctrl-group">
+        <button class="ctrl-item" id="togglePunct" title="Add extra symbols & punctuation">@ punctuation</button>
+        <button class="ctrl-item" id="toggleNum" title="Mix numbers into text"># numbers</button>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <!-- Main Category Switch -->
+      <div class="ctrl-group">
+        <button class="ctrl-item active" data-cat="pages">📄 pages</button>
+        <button class="ctrl-item" data-cat="timed">⏱️ time</button>
+        <button class="ctrl-item" data-cat="learn">🎓 learn</button>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <!-- Dynamic Sub-Options -->
+      <div class="ctrl-group" id="subOptions">
+        <!-- JS se automatically buttons aayenge -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap">
+    <!-- Info & Live Stats Strip -->
+    <div class="hud-bar">
+      <div class="hud-left">
+        <span class="mode-tag" id="modeBadge">1 PAGE (~450 WORDS)</span>
+        <span class="page-counter" id="pageIndicator">Page 1 of 1</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="hud-stat">
+          <small>TIME</small>
+          <strong id="timerDisplay">00:00</strong>
+        </div>
+        <div class="hud-stat">
+          <small>WPM</small>
+          <strong id="wpmDisplay" class="accent-cyan">0</strong>
+        </div>
+        <div class="hud-stat">
+          <small>ACCURACY</small>
+          <strong id="accDisplay" class="accent-green">100%</strong>
+        </div>
+        <div class="hud-stat">
+          <small>WORDS</small>
+          <strong id="wordProgress">0 / 0</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smooth Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- Typing Stage (Clean & Focused like Monkeytype/Typing.com) -->
+    <div class="typing-stage" id="typingStage" tabindex="0">
+      <div class="blur-overlay" id="blurOverlay">
+        <span>👆 Click here or press any key to start typing</span>
+      </div>
+      <div class="text-viewport" id="textViewport">
+        <div class="text-flow" id="textDisplay"></div>
+      </div>
+    </div>
+
+    <!-- Quick Action Bar -->
+    <div class="action-row">
+      <button class="btn-action" id="newPageBtn">🔀 Next New Page / Text</button>
+      <span class="shortcut-hint">Shortcut: Press <kbd>Tab</kbd> then <kbd>Enter</kbd> for instant new page</span>
+    </div>
+
+    <!-- Virtual Keyboard (Beginner Helper) -->
+    <div class="keyboard-card hidden" id="keyboardCard">
+      <div class="kb-top">
+        <span>Next Key: <strong id="nextKeyBadge">A</strong></span>
+        <small>Home Row: A S D F — J K L ;</small>
+      </div>
+      <div class="keyboard" id="virtualKeyboard"></div>
+    </div>
+
+    <!-- Recent History -->
+    <section class="history-section">
+      <h3>📊 Recent Sessions</h3>
+      <div class="history-grid" id="historyList">
+        <p class="empty-msg">Finish a test to save your WPM & accuracy history.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Result Screen Modal with Live Speed Chart -->
+  <div class="modal-overlay hidden" id="resultModal">
+    <div class="result-modal">
+      <div class="res-header">
+        <div>
+          <span class="res-badge" id="modalModeName">1 Page Typing</span>
+          <h2>Session Complete! 🎉</h2>
+        </div>
+        <button class="btn-close-x" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="res-top-grid">
+        <div class="res-big-stat">
+          <small>WPM</small>
+          <strong id="finalWpm">0</strong>
+        </div>
+        <div class="res-big-stat">
+          <small>ACCURACY</small>
+          <strong id="finalAcc" class="accent-green">100%</strong>
+        </div>
+        <div class="res-big-stat">
+          <small>MISTAKES</small>
+          <strong id="finalMistakes" class="accent-rose">0</strong>
+        </div>
+        <div class="res-big-stat">
+          <small>WORDS TYPED</small>
+          <strong id="finalWords">0</strong>
+        </div>
+      </div>
+
+      <!-- Monkeytype-style Speed Graph -->
+      <div class="chart-box">
+        <canvas id="wpmChart" width="560" height="150"></canvas>
+      </div>
+
+      <div class="res-actions">
+        <button class="btn-primary" id="nextTestModalBtn">🔀 Start Next New Page</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
